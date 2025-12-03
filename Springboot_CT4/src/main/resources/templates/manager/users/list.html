@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản lý người dùng</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<th:block th:replace="fragments/layout :: header"></th:block>
+
+<div class="content-wrapper">
+    <h2>Quản lý người dùng</h2>
+
+    <div th:if="${message}" class="message" th:text="${message}"></div>
+
+    <form th:action="@{/manager/users}" method="get" style="margin-bottom: 16px;">
+        <input type="text" name="keyword" placeholder="Tìm theo username hoặc email"
+               th:value="${keyword}">
+        <button type="submit" class="action-btn">Tìm kiếm</button>
+        <a class="action-btn" style="text-decoration: none; display: inline-block;"
+           th:href="@{/manager/users/create}">Tạo người dùng</a>
+    </form>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Username</th>
+                <th>Họ tên</th>
+                <th>Email</th>
+                <th>Quyền</th>
+                <th>Hình ảnh</th>
+                <th>Thao tác</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:if="${#lists.isEmpty(users)}">
+                <td colspan="7" style="text-align: center;">Chưa có người dùng</td>
+            </tr>
+            <tr th:each="user : ${users}">
+                <td th:text="${user.id}"></td>
+                <td th:text="${user.username}"></td>
+                <td th:text="${user.fullname}"></td>
+                <td th:text="${user.email}"></td>
+                <td th:text="${user.admin} ? 'Admin/Manager' : 'User'"></td>
+                <td th:text="${user.images} ?: 'N/A'"></td>
+                <td>
+                    <a class="action-btn" style="text-decoration: none; margin-right: 8px;"
+                       th:href="@{'/manager/users/edit/' + ${user.id}}">Sửa</a>
+                    <form th:action="@{'/manager/users/delete/' + ${user.id}}"
+                          method="post" style="display: inline;">
+                        <button type="submit" class="action-btn"
+                                onclick="return confirm('Xóa người dùng này?')">Xóa</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<th:block th:replace="fragments/layout :: footer"></th:block>
+</body>
+</html>
+

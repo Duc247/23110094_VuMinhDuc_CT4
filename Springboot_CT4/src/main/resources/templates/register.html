@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Đăng ký</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<th:block th:replace="fragments/layout :: header"></th:block>
+
+<div class="content-wrapper">
+    <h2>Đăng ký tài khoản</h2>
+
+    <p th:if="${message}" th:text="${message}" class="message"></p>
+
+    <form class="app-form" th:action="@{/register}" th:object="${user}" method="post">
+        <div>
+            <label for="username">Username</label>
+            <input type="text" id="username" th:field="*{username}" required>
+            <p class="error" th:if="${#fields.hasErrors('username')}" th:errors="*{username}"></p>
+        </div>
+
+        <div>
+            <label for="password">Password</label>
+            <input type="password" id="password" th:field="*{password}" required>
+            <p class="error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></p>
+        </div>
+
+        <div>
+            <label for="fullname">Họ tên</label>
+            <input type="text" id="fullname" th:field="*{fullname}" required>
+            <p class="error" th:if="${#fields.hasErrors('fullname')}" th:errors="*{fullname}"></p>
+        </div>
+
+        <div>
+            <label for="email">Email</label>
+            <input type="email" id="email" th:field="*{email}" required>
+            <p class="error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></p>
+        </div>
+
+        <div>
+            <label for="images">Ảnh (URL)</label>
+            <input type="text" id="images" th:field="*{images}">
+        </div>
+
+        <button type="submit">Đăng ký</button>
+    </form>
+
+    <p>
+        Đã có tài khoản?
+        <a th:href="@{/login}">Đăng nhập</a>
+    </p>
+</div>
+
+<th:block th:replace="fragments/layout :: footer"></th:block>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${userModel.isEdit} ? 'Cập nhật người dùng' : 'Tạo người dùng'"></title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<th:block th:replace="fragments/layout :: header"></th:block>
+
+<div class="content-wrapper">
+    <h2 th:text="${userModel.isEdit} ? 'Cập nhật người dùng' : 'Tạo người dùng'"></h2>
+
+    <form class="app-form" th:action="@{/manager/users/save}" th:object="${userModel}" method="post">
+        <input type="hidden" th:field="*{id}">
+        <input type="hidden" th:field="*{isEdit}">
+
+        <div>
+            <label for="username">Username</label>
+            <input type="text" id="username" th:field="*{username}" required
+                   th:attr="readonly=${userModel.isEdit} ? 'readonly' : null">
+            <p class="error" th:if="${#fields.hasErrors('username')}" th:errors="*{username}"></p>
+        </div>
+
+        <div>
+            <label for="password">Password</label>
+            <input type="password" id="password" th:field="*{password}">
+            <p class="error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></p>
+        </div>
+
+        <div>
+            <label for="fullname">Họ tên</label>
+            <input type="text" id="fullname" th:field="*{fullname}">
+            <p class="error" th:if="${#fields.hasErrors('fullname')}" th:errors="*{fullname}"></p>
+        </div>
+
+        <div>
+            <label for="email">Email</label>
+            <input type="email" id="email" th:field="*{email}">
+            <p class="error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></p>
+        </div>
+
+        <div>
+            <label for="images">Ảnh đại diện (URL)</label>
+            <input type="text" id="images" th:field="*{images}">
+        </div>
+
+        <div>
+            <label for="admin">Quyền Admin/Manager</label>
+            <select id="admin" th:field="*{admin}">
+                <option th:value="false">User</option>
+                <option th:value="true">Admin/Manager</option>
+            </select>
+        </div>
+
+        <div style="display: flex; gap: 12px;">
+            <button type="submit" class="action-btn"
+                    th:text="${userModel.isEdit} ? 'Cập nhật' : 'Tạo mới'"></button>
+            <a class="action-btn" style="text-decoration: none; text-align: center; background-color: #777;"
+               th:href="@{/manager/users}">Quay lại</a>
+        </div>
+    </form>
+</div>
+
+<th:block th:replace="fragments/layout :: footer"></th:block>
+</body>
+</html>
+

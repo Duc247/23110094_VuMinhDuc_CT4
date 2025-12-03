@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Fragments</title>
+</head>
+<body>
+<th:block th:fragment="header">
+    <header class="app-header">
+        <img th:src="@{/images/header.jpg}" alt="Header image">
+    </header>
+</th:block>
+
+<th:block th:fragment="footer">
+    <footer class="app-footer">
+        Sinh viên: Vũ Minh Đức - MSSV: 23110094
+    </footer>
+</th:block>
+</body>
+</html>
+

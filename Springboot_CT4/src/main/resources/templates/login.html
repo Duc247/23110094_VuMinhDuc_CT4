@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Đăng nhập</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<th:block th:replace="fragments/layout :: header"></th:block>
+
+<div class="content-wrapper">
+    <h2>Đăng nhập</h2>
+
+    <p th:if="${message}" th:text="${message}" class="message"></p>
+
+    <form class="app-form" th:action="@{/login}" method="post">
+        <div>
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" required>
+        </div>
+        <div>
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required>
+        </div>
+        <button type="submit">Đăng nhập</button>
+    </form>
+
+    <p>
+        Chưa có tài khoản?
+        <a th:href="@{/register}">Đăng ký</a>
+    </p>
+    <p>
+        Quên mật khẩu?
+        <a th:href="@{/reset}">Đổi mật khẩu</a>
+    </p>
+</div>
+
+<th:block th:replace="fragments/layout :: footer"></th:block>
+</body>
+</html>
